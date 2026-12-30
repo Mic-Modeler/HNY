@@ -272,9 +272,8 @@
       border: 7px solid #9d8576;
     }
 
-    /* PAGE 3 & 4: Old-Style Vintage Letter */
-    #letter-screen,
-    #gallery-screen {
+    /* PAGE 3: Old-Style Vintage Letter */
+    #letter-screen {
       background:
         radial-gradient(circle at 14% 18%, rgba(122, 18, 38, 0.45), transparent 45%),
         linear-gradient(165deg, #4a0714 0%, #30030b 70%, #1e0207 100%);
@@ -339,11 +338,6 @@
         inset 0 0 38px rgba(102, 68, 36, 0.28),
         -10px 10px 0 -4px #baa47e,
         0 24px 50px rgba(0, 0, 0, 0.58);
-    }
-
-    .postcard.compact {
-      min-height: auto;
-      transform: none;
     }
 
     .postcard::before {
@@ -455,6 +449,30 @@
       background: #fff5e2;
     }
 
+    /* PAGE 4: Camera Photo View */
+    #gallery-screen {
+      background: radial-gradient(circle at center, #5b0c1b, #240208);
+      overflow-y: auto;
+    }
+
+    .gallery-wrap {
+      width: min(920px, 95vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .gallery-photo {
+      width: 100%;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 3px solid #dfd0b2;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -533,15 +551,13 @@
   </section>
 
   <section id="gallery-screen" class="screen">
-    <div class="postcard compact">
-      <h2 class="script-heading">2026 Highlights</h2>
-      <p class="letter-copy">
-        Lagyan mo ng mga larawan ninyo rito (hal. <code>photo1.jpg</code>) kapag ready ka na.
-      </p>
-      <div class="postcard-footer">
-        <span></span>
-        <button class="back-btn" data-target="hub-screen" type="button">BACK ◂</button>
-      </div>
+    <div class="gallery-wrap">
+      <img
+        src="Gemini_Generated_Image_bc1fdb483d7279a9.jpeg"
+        alt="2026 Highlights"
+        class="gallery-photo"
+      />
+      <button class="back-btn" data-target="hub-screen" type="button">BACK ◂</button>
     </div>
   </section>
 

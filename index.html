@@ -9,98 +9,88 @@
 <body>
   <!-- Page 1: Burgundy Fireworks -->
   <section id="splash-screen" class="screen active">
-    <svg class="lights-svg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,12 Q150,95 300,15 Q450,95 600,15 Q750,95 900,15 Q1050,95 1200,12"
-            fill="none" stroke="#f3dfd6" stroke-width="2" />
-      <g fill="#fff7ea">
-        <circle cx="75" cy="48" r="4.5" /><circle cx="150" cy="68" r="5" /><circle cx="225" cy="48" r="4.5" />
-        <circle cx="375" cy="48" r="4.5" /><circle cx="450" cy="68" r="5" /><circle cx="525" cy="48" r="4.5" />
-        <circle cx="675" cy="48" r="4.5" /><circle cx="750" cy="68" r="5" /><circle cx="825" cy="48" r="4.5" />
-        <circle cx="975" cy="48" r="4.5" /><circle cx="1050" cy="68" r="5" /><circle cx="1125" cy="48" r="4.5" />
-      </g>
-    </svg>
-
-    <main class="splash-wrap">
-      <h1 class="hero-script">Happy New Year, Jo!</h1>
-
-      <button id="open-hub-btn" class="fireworks-btn" type="button" aria-label="Tap the fireworks to open">
-        <canvas id="fireworks-canvas" width="320" height="320"></canvas>
-        <span class="tap-caption">tap the fireworks to open!</span>
+    <div class="fairy-lights" aria-hidden="true"></div>
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="splash-content">
+      <p class="script-title">Happy New Year, Jo!</p>
+      <button id="open-hub-btn" class="tap-btn" type="button">
+        tap the fireworks to open!
       </button>
-    </main>
+    </div>
   </section>
 
-  <!-- Page 2: Gingham Envelope Hub -->
+  <!-- Page 2: Gingham Hub -->
   <section id="hub-screen" class="screen">
-    <main class="hub-wrap">
-      <div class="pampas-left" aria-hidden="true"></div>
+    <div class="hub-stage">
+      <div class="dried-flowers" aria-hidden="true">🌾</div>
 
-      <div class="hub-center">
-        <button id="open-letter-btn" class="envelope-btn" type="button" aria-label="Click to read letter">
-          <span class="flap-back"></span>
-          <span class="letter-preview">
-            <span class="flower-mark">✿</span>
-          </span>
-          <span class="envelope-pocket"></span>
-        </button>
+      <button id="open-letter-btn" class="envelope-stage" type="button" aria-label="Click to read letter">
+        <div class="envelope-back"></div>
+        <div class="letter-sheet">
+          <div class="floral-overlay">✿</div>
+          <p class="mini-note">Happy New Year, Jo!</p>
+        </div>
+        <div class="envelope-front"></div>
+        <span class="read-hint">click to read ↴</span>
+      </button>
 
-        <button id="toggle-music-btn" class="vinyl-btn" type="button" aria-label="Click to open music">
-          <span class="vinyl-ring" id="vinyl-ring">
-            <span class="vinyl-center">♫</span>
-          </span>
-          <span class="vinyl-label-text">click to open</span>
-        </button>
+      <button id="toggle-music-btn" class="vinyl-stage" type="button" aria-label="Click to open music">
+        <span class="vinyl-disc" id="vinyl-disc">
+          <span class="vinyl-label">♫</span>
+        </span>
+        <span class="vinyl-text">click to open</span>
+      </button>
 
-        <button id="open-gallery-btn" class="camera-btn" type="button" aria-label="Click to open memories">
-          <span class="cam-bump"></span>
-          <span class="cam-body">
-            <span class="cam-lens"></span>
-          </span>
-          <span class="cam-text">click to open</span>
-        </button>
-
-        <button id="open-letter-arrow" class="read-arrow-btn" type="button">
-          <span>click to read</span>
-          <svg viewBox="0 0 80 48" aria-hidden="true">
-            <path d="M8,36 C2,16 26,10 34,26 C40,38 18,40 24,24 C30,12 58,14 72,22"
-                  fill="none" stroke="#4a0714" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M62,13 L74,23 L60,29" fill="none" stroke="#4a0714" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-      </div>
-    </main>
+      <button id="open-gallery-btn" class="camera-stage" type="button" aria-label="Open memories">
+        <span class="camera-top"></span>
+        <span class="camera-body">
+          <span class="camera-lens"></span>
+        </span>
+        <span class="camera-hint">click to open ↳</span>
+      </button>
+    </div>
   </section>
 
-  <!-- Page 3: Letter View -->
+  <!-- Page 3: Vintage Postcard Letter -->
   <section id="letter-screen" class="screen">
-    <article class="letter-card">
-      <div class="letter-top">
-        <h2>My Dearest Jo,</h2>
-        <span class="date-tag">JAN 1, 2027</span>
+    <article class="postcard">
+      <div class="postcard-top">
+        <h1 class="script-heading">My Dearest Jo,</h1>
+        <div class="stamp">January 1<br />2027</div>
       </div>
-      <p>
-        Happy New Year, Jo! Another year with you is another blessing. Thank you for staying,
-        understanding, and making life a little lighter. Here’s to more memories and good days ahead.
+
+      <p class="letter-copy">
+        happy new year, jo! another year with you is another blessing i will always be thankful for.
+        thank you for staying, understanding, and making life a little lighter. i pray that this year
+        brings more happiness, growth, and beautiful memories ahead.
       </p>
-      <div class="letter-bottom">
-        <span class="sig">with all my love, <strong>[Your Name]</strong></span>
-        <button class="back-btn" data-target="hub-screen" type="button">BACK</button>
+
+      <div class="postcard-footer">
+        <div class="signature">
+          <span>with all my</span>
+          <strong>[Your Name]</strong>
+        </div>
+        <button class="back-btn" data-target="hub-screen" type="button">BACK ◂</button>
       </div>
     </article>
   </section>
 
-  <!-- Page 4: Memories View -->
+  <!-- Page 4: Memories / Gallery -->
   <section id="gallery-screen" class="screen">
-    <article class="letter-card">
-      <div class="letter-top">
-        <h2>Memories</h2>
-        <button class="back-btn" data-target="hub-screen" type="button">BACK</button>
+    <div class="postcard compact">
+      <h2 class="script-heading">2026 Highlights</h2>
+      <p class="letter-copy">
+        Lagyan mo ng mga larawan ninyo rito (hal. <code>photo1.jpg</code>) kapag ready ka na.
+      </p>
+      <div class="postcard-footer">
+        <span></span>
+        <button class="back-btn" data-target="hub-screen" type="button">BACK ◂</button>
       </div>
-      <p>Palitan mo ng <code>&lt;img src="photo1.jpg"&gt;</code> kapag nag-upload ka ng photos sa repo.</p>
-    </article>
+    </div>
   </section>
 
   <audio id="bg-music" src="music.mp3" loop preload="none"></audio>
+
   <script src="script.js"></script>
 </body>
 </html>

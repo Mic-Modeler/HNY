@@ -317,6 +317,9 @@
         radial-gradient(circle at 75% 75%, rgba(118, 16, 36, 0.35), transparent 45%),
         linear-gradient(155deg, #4f0715 0%, #33030c 60%, #1e0207 100%);
       overflow-y: auto;
+      align-items: flex-start;
+      padding-top: 44px;
+      padding-bottom: 92px;
     }
 
     .doily-corner {
@@ -333,7 +336,8 @@
     .letter-stack {
       position: relative;
       z-index: 2;
-      width: min(465px, 92vw);
+      width: min(520px, 92vw);
+      margin: 0 auto;
     }
 
     .sheet-under {
@@ -351,7 +355,7 @@
         radial-gradient(circle at 14% 18%, rgba(145, 108, 66, 0.22), transparent 44%),
         radial-gradient(circle at 86% 85%, rgba(112, 76, 44, 0.22), transparent 45%),
         linear-gradient(180deg, #e5d5b7 0%, #cbb48c 100%);
-      padding: 36px 32px 30px 44px;
+      padding: 36px 34px 32px 46px;
       border-radius: 2px;
       border: 1px solid rgba(92, 63, 42, 0.38);
       box-shadow:
@@ -428,14 +432,27 @@
 
     .letter-body {
       font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: clamp(1.25rem, 2.5vw, 1.46rem);
-      line-height: 1.48;
+      font-size: clamp(1.2rem, 2.4vw, 1.42rem);
+      line-height: 1.5;
       color: #291a12;
-      margin: 14px 0 0;
+      margin: 16px 0 0;
+    }
+
+    .letter-body p {
+      margin: 0 0 13px;
+    }
+
+    .letter-ps {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(68, 44, 28, 0.32);
+      font-size: clamp(1.08rem, 2.1vw, 1.24rem);
+      line-height: 1.42;
+      color: #382419;
     }
 
     .letter-sign {
-      margin-top: 26px;
+      margin-top: 24px;
       text-align: right;
       padding-right: 12px;
     }
@@ -449,7 +466,7 @@
 
     .letter-sign strong {
       font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 2rem;
+      font-size: 2.1rem;
       color: #1f120c;
       margin-right: 18px;
     }
@@ -543,9 +560,9 @@
         <div class="env-back"></div>
         <div class="env-paper">
           <div class="env-paper-lines">
-            Happy New Year, Jo!<br />
-            another year with you is another blessing i will always be thankful for.
-            thank you for staying, understanding, and making life a little lighter.
+            To Dearest, Jo!<br />
+            Happy New Year! Wishing you another meaningful year. Hindi man nag-start ang taon na
+            magkakilala tayo (except Hapinoy hahaha!) but at least humabol nong Bermonths.
           </div>
           <svg class="env-botanical" viewBox="0 0 160 150" aria-hidden="true">
             <path d="M80 142 Q78 96 96 34" stroke="#6f7c61" stroke-width="2.5" fill="none" />
@@ -608,7 +625,7 @@
         <div class="wax-seal" aria-hidden="true">✿</div>
 
         <div class="letter-top">
-          <h1 class="letter-salutation">My Dearest Jo,</h1>
+          <h1 class="letter-salutation">To Dearest, Jo!</h1>
           <div class="vintage-stamp-group">
             <div class="postmark-lines">≈≈≈≈<br />≈≈≈≈<br />≈≈≈≈</div>
             <div class="ship-stamp">
@@ -619,15 +636,34 @@
           </div>
         </div>
 
-        <p class="letter-body">
-          happy new year, jo! another year with you is another blessing i will always be thankful for.
-          thank you for staying, understanding, and making life a little lighter. i pray that this year
-          brings more happiness, growth, and beautiful memories ahead.
-        </p>
+        <div class="letter-body">
+          <p>
+            Happy New Year! Wishing you another meaningful year. Hindi man nag-start ang taon na
+            magkakilala tayo (except Hapinoy hahaha!) but at least humabol nong Bermonths. To more
+            poooo huhu! hahahaha. Ito na lang wala na akong mahanap na reels at least ito kakaiba from
+            the bottom of my heart HAHAHAHA.
+          </p>
+          <p>
+            Ikaw ang favorite part ng taon ko, di ko rin alam paano nangyari pero sure ako hahaha.
+            Best in reels ka sa akin! Lalo na kapag yung pang motivate.
+          </p>
+          <p>
+            You deserve all the best this year! Kasi? You're the most kind-hearted soul at saka
+            supeerrr sipaaggg.
+          </p>
+          <p>
+            Yun langgg baka maiyak pa ako January 1, 2027 pa lang. hahahaha
+          </p>
+          <div class="letter-ps">
+            PS: Habang sinusulat ko 'to nanonood/nakikinig ako ng concert sa Marikina si Rob Deniel
+            kumanta yung Star Song.<br />
+            Timestamp 9:38PM
+          </div>
+        </div>
 
         <div class="letter-sign">
-          <span>with all my</span>
-          <strong>[Your Name]</strong>
+          <span>All Love with All My Heart,</span>
+          <strong>Mic!</strong>
         </div>
       </article>
     </div>

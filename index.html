@@ -201,6 +201,7 @@
       bottom: 16px;
       background: transparent;
       border: none;
+      text-decoration: none;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -219,10 +220,11 @@
       display: grid;
       place-items: center;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+      transition: transform 0.25s ease;
     }
 
-    .vinyl-disc.spinning {
-      animation: spin 4s linear infinite;
+    .vinyl-stage:hover .vinyl-disc {
+      transform: rotate(28deg);
     }
 
     .vinyl-label {
@@ -473,10 +475,6 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
     @media (max-width: 600px) {
       .read-hint { right: 6px; top: -22px; }
       .dried-flowers { display: none; }
@@ -510,12 +508,19 @@
         <span class="read-hint">click to read ↴</span>
       </button>
 
-      <button id="toggle-music-btn" class="vinyl-stage" type="button" aria-label="Click to open music">
-        <span class="vinyl-disc" id="vinyl-disc">
+      <a
+        id="vinyl-yt-link"
+        class="vinyl-stage"
+        href="https://www.youtube.com/watch?v=xGPeNN9S0Fg&list=RDxGPeNN9S0Fg&start_radio=1"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open Little Things on YouTube"
+      >
+        <span class="vinyl-disc">
           <span class="vinyl-label">♫</span>
         </span>
         <span class="vinyl-text">click to open</span>
-      </button>
+      </a>
 
       <button id="open-gallery-btn" class="camera-stage" type="button" aria-label="Open memories">
         <span class="camera-top"></span>
@@ -561,8 +566,6 @@
     </div>
   </section>
 
-  <audio id="bg-music" src="music.mp3" loop preload="none"></audio>
-
   <script>
     const screens = document.querySelectorAll(".screen");
     const showScreen = (id) => screens.forEach((s) => s.classList.toggle("active", s.id === id));
@@ -570,24 +573,8 @@
     document.getElementById("open-hub-btn").addEventListener("click", () => showScreen("hub-screen"));
     document.getElementById("open-letter-btn").addEventListener("click", () => showScreen("letter-screen"));
     document.getElementById("open-gallery-btn").addEventListener("click", () => showScreen("gallery-screen"));
-    document.querySelectorAll(".back-btn").forEach((btn) => {
+    document.querySelectorAll(".back-btn[data-target]").forEach((btn) => {
       btn.addEventListener("click", () => showScreen(btn.dataset.target));
-    });
-
-    const audio = document.getElementById("bg-music");
-    const vinylDisc = document.getElementById("vinyl-disc");
-    document.getElementById("toggle-music-btn").addEventListener("click", async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          vinylDisc.classList.add("spinning");
-        } catch {
-          alert("Maglagay muna ng music.mp3 sa repository folder.");
-        }
-      } else {
-        audio.pause();
-        vinylDisc.classList.remove("spinning");
-      }
     });
 
     const canvas = document.getElementById("fireworks-canvas");

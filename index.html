@@ -7,10 +7,13 @@
   <style>
     :root {
       --maroon: #4a0714;
-      --maroon-dark: #2c040c;
-      --cream: #dfd0b2;
+      --maroon-deep: #2a030b;
+      --plum: #59091a;
+      --parchment: #e4d4b7;
+      --parchment-dark: #cbb48d;
       --ink: #2c1c13;
-      --gingham: #c2b0a3;
+      --gingham-a: #cbbab0;
+      --gingham-b: #9f8a81;
     }
 
     * {
@@ -42,7 +45,7 @@
 
     /* PAGE 1: Burgundy Fireworks */
     #splash-screen {
-      background: radial-gradient(circle at center, #690f20, var(--maroon-dark));
+      background: radial-gradient(circle at center, #690f20, var(--maroon-deep));
     }
 
     .fairy-lights {
@@ -99,361 +102,383 @@
       background: rgba(255, 244, 234, 0.14);
     }
 
-    /* PAGE 2: Gingham Hub */
+    /* PAGE 2: Vintage Gingham Hub */
     #hub-screen {
-      background-color: var(--gingham);
+      background-color: var(--gingham-a);
       background-image:
-        linear-gradient(90deg, rgba(255, 250, 245, 0.35) 50%, transparent 50%),
-        linear-gradient(rgba(255, 250, 245, 0.35) 50%, transparent 50%);
-      background-size: 46px 46px;
+        repeating-linear-gradient(
+          90deg,
+          rgba(122, 92, 84, 0.28) 0px,
+          rgba(122, 92, 84, 0.28) 28px,
+          rgba(247, 239, 233, 0.45) 28px,
+          rgba(247, 239, 233, 0.45) 56px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(122, 92, 84, 0.24) 0px,
+          rgba(122, 92, 84, 0.24) 28px,
+          rgba(247, 239, 233, 0.42) 28px,
+          rgba(247, 239, 233, 0.42) 56px
+        );
     }
 
     .hub-stage {
       position: relative;
-      width: min(680px, 96vw);
-      height: min(430px, 76vh);
+      width: min(740px, 96vw);
+      height: min(460px, 82vh);
+      display: grid;
+      place-items: center;
     }
 
-    .dried-flowers {
+    .pampas-cluster {
       position: absolute;
-      left: 6%;
-      top: 22%;
-      font-size: clamp(3.2rem, 8vw, 5.5rem);
-      transform: rotate(-18deg);
-      filter: sepia(0.35) brightness(0.95);
+      left: 16%;
+      top: 6%;
+      width: 170px;
+      height: 210px;
+      z-index: 1;
       pointer-events: none;
     }
 
-    .envelope-stage {
+    .envelope-btn {
       position: relative;
-      display: block;
-      margin: 24px auto 0;
-      width: min(320px, 72vw);
-      height: 245px;
+      z-index: 2;
+      width: min(370px, 80vw);
+      height: 295px;
       background: transparent;
       border: none;
       cursor: pointer;
+      padding: 0;
     }
 
-    .envelope-back {
+    .env-flap-back {
       position: absolute;
-      inset: 55px 0 0;
-      background: #4e0d18;
-      border-radius: 6px;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96%;
+      height: 120px;
+      background: #460512;
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
     }
 
-    .letter-sheet {
+    .env-back {
       position: absolute;
-      left: 8%;
-      right: 8%;
-      top: 8px;
-      height: 175px;
-      background: #f5eee2;
+      inset: 92px 0 0;
+      background: #3d0410;
       border-radius: 4px;
+      box-shadow: 0 22px 45px rgba(28, 5, 10, 0.35);
+    }
+
+    .env-paper {
+      position: absolute;
+      left: 7%;
+      right: 7%;
+      top: 24px;
+      height: 195px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(162, 128, 104, 0.25), transparent 55%),
+        linear-gradient(180deg, #efe2d5, #dec8ba);
+      border-radius: 3px;
+      padding: 16px 20px;
+      text-align: left;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
-      display: grid;
-      place-items: center;
-      padding: 14px;
-      transition: transform 0.25s ease;
+      transition: transform 0.28s ease;
+      overflow: hidden;
     }
 
-    .envelope-stage:hover .letter-sheet {
-      transform: translateY(-10px);
+    .envelope-btn:hover .env-paper {
+      transform: translateY(-12px);
     }
 
-    .floral-overlay {
-      font-size: 3rem;
-      color: #7c5c75;
-    }
-
-    .mini-note {
-      margin: 0;
+    .env-paper-lines {
       font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 1.4rem;
-      color: #3d2c26;
+      font-size: 0.92rem;
+      line-height: 1.32;
+      color: rgba(48, 28, 24, 0.72);
     }
 
-    .envelope-front {
+    .env-botanical {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%);
+      width: 155px;
+      height: 145px;
+      pointer-events: none;
+    }
+
+    .env-front {
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
-      height: 130px;
-      background: linear-gradient(160deg, #6d1423, #4a0b15);
-      clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
-      border-radius: 0 0 8px 8px;
+      height: 170px;
+      background: linear-gradient(175deg, #690c1f 0%, #430511 100%);
+      clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 6px 6px;
+      filter: drop-shadow(0 -3px 8px rgba(0, 0, 0, 0.22));
     }
 
-    .read-hint {
+    .curved-read-hint {
       position: absolute;
-      right: -78px;
-      top: 32px;
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: 1.35rem;
-      color: #fffaf5;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-      white-space: nowrap;
+      right: -135px;
+      top: 38px;
+      width: 145px;
+      pointer-events: none;
     }
 
-    .vinyl-stage,
-    .camera-stage {
+    .vinyl-link {
       position: absolute;
-      bottom: 16px;
-      background: transparent;
-      border: none;
-      text-decoration: none;
-      cursor: pointer;
+      left: 15%;
+      bottom: 14px;
+      z-index: 4;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      text-decoration: none;
+      cursor: pointer;
     }
-
-    .vinyl-stage { left: 10%; }
-    .camera-stage { right: 10%; bottom: 22px; }
 
     .vinyl-disc {
-      width: 112px;
-      height: 112px;
+      position: relative;
+      width: 148px;
+      height: 148px;
       border-radius: 50%;
-      background: radial-gradient(circle, #2a2a2a 18%, #151515 19%, #2c2c2c 42%, #141414 68%, #262626 100%);
+      background:
+        repeating-radial-gradient(
+          circle,
+          #161616 0px,
+          #161616 2px,
+          #2b2b2b 3px,
+          #181818 5px
+        );
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.36);
       display: grid;
       place-items: center;
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
-      transition: transform 0.25s ease;
+      transition: transform 0.35s ease;
     }
 
-    .vinyl-stage:hover .vinyl-disc {
-      transform: rotate(28deg);
+    .vinyl-link:hover .vinyl-disc {
+      transform: rotate(36deg);
     }
 
-    .vinyl-label {
-      width: 38px;
-      height: 38px;
+    .vinyl-disc::before {
+      content: "";
+      position: absolute;
+      inset: 14%;
       border-radius: 50%;
-      background: #6d1423;
-      color: #fff7ec;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .vinyl-center {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: #6d0e20;
+      color: #f6e7d6;
       display: grid;
       place-items: center;
-      font-size: 1.1rem;
+      font-size: 1.35rem;
+      border: 2px solid #350610;
     }
 
-    .vinyl-text,
-    .camera-hint {
+    .vinyl-caption {
+      position: relative;
+      margin-top: -38px;
       font-family: "Brush Script MT", "Segoe Script", cursive;
       font-size: 1.15rem;
-      color: #fffaf5;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+      color: #f6e8d8;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+      pointer-events: none;
     }
 
-    .camera-top {
-      width: 68px;
-      height: 14px;
-      background: #cbbba8;
-      border-radius: 6px 6px 0 0;
-      border: 2px solid #5a463c;
-      border-bottom: none;
+    .camera-btn {
+      position: absolute;
+      right: 11%;
+      bottom: 8px;
+      z-index: 4;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.32));
+      transition: transform 0.2s ease;
     }
 
-    .camera-body {
-      width: 148px;
-      height: 92px;
-      background: #efe3d2;
-      border: 3px solid #5a463c;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 12px 22px rgba(0, 0, 0, 0.25);
+    .camera-btn:hover {
+      transform: translateY(-4px);
     }
 
-    .camera-lens {
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: #3d2c26;
-      border: 7px solid #9d8576;
-    }
-
-    /* PAGE 3: Old-Style Vintage Letter */
+    /* PAGE 3: Vintage Layered Letter */
     #letter-screen {
       background:
-        radial-gradient(circle at 14% 18%, rgba(122, 18, 38, 0.45), transparent 45%),
-        linear-gradient(165deg, #4a0714 0%, #30030b 70%, #1e0207 100%);
+        radial-gradient(circle at 75% 75%, rgba(118, 16, 36, 0.35), transparent 45%),
+        linear-gradient(155deg, #4f0715 0%, #33030c 60%, #1e0207 100%);
       overflow-y: auto;
     }
 
-    #letter-screen.active::before {
-      content: "";
+    .doily-corner {
       position: fixed;
-      top: -42px;
-      left: -42px;
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background:
-        radial-gradient(circle, #4a0714 34%, transparent 35%),
-        repeating-conic-gradient(from 0deg, #f0e2ce 0deg 8deg, transparent 8deg 16deg);
-      -webkit-mask-image: radial-gradient(circle, #000 32%, transparent 72%);
-      mask-image: radial-gradient(circle, #000 32%, transparent 72%);
-      opacity: 0.9;
-      pointer-events: none;
+      top: -48px;
+      left: -48px;
+      width: 245px;
+      height: 245px;
       z-index: 1;
+      pointer-events: none;
+      opacity: 0.94;
     }
 
-    #letter-screen.active::after {
-      content: "🌾";
-      position: fixed;
-      right: 22px;
-      bottom: 62px;
-      font-size: 3.6rem;
-      transform: rotate(-28deg) scaleX(-1);
-      filter: sepia(0.6) brightness(0.92);
-      opacity: 0.85;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .postcard {
+    .letter-stack {
       position: relative;
       z-index: 2;
-      width: min(500px, 92vw);
-      min-height: 520px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background:
-        radial-gradient(circle at 12% 16%, rgba(130, 92, 54, 0.24), transparent 42%),
-        radial-gradient(circle at 86% 84%, rgba(105, 70, 40, 0.22), transparent 44%),
-        repeating-linear-gradient(
-          0deg,
-          rgba(120, 88, 52, 0.03) 0px,
-          rgba(120, 88, 52, 0.03) 2px,
-          transparent 2px,
-          transparent 6px
-        ),
-        linear-gradient(180deg, #dfd0b2 0%, #cdb892 100%);
-      padding: 44px 36px 32px 48px;
-      border-radius: 2px;
-      border: 1px solid rgba(92, 63, 42, 0.42);
-      transform: rotate(-1.5deg);
-      box-shadow:
-        inset 0 0 38px rgba(102, 68, 36, 0.28),
-        -10px 10px 0 -4px #baa47e,
-        0 24px 50px rgba(0, 0, 0, 0.58);
+      width: min(465px, 92vw);
     }
 
-    .postcard::before {
-      content: "✿";
+    .sheet-under {
       position: absolute;
-      top: 26px;
+      inset: 14px -10px -12px 10px;
+      background: #d8c6a6;
+      border-radius: 2px;
+      transform: rotate(3.2deg);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .letter-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 14% 18%, rgba(145, 108, 66, 0.22), transparent 44%),
+        radial-gradient(circle at 86% 85%, rgba(112, 76, 44, 0.22), transparent 45%),
+        linear-gradient(180deg, #e5d5b7 0%, #cbb48c 100%);
+      padding: 36px 32px 30px 44px;
+      border-radius: 2px;
+      border: 1px solid rgba(92, 63, 42, 0.38);
+      box-shadow:
+        inset 0 0 34px rgba(105, 70, 36, 0.24),
+        0 24px 48px rgba(0, 0, 0, 0.56);
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 18px;
       left: -24px;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 32% 28%, #962238, #4b0714 76%);
-      color: #f2d9d0;
+      width: 68px;
+      height: 68px;
+      border-radius: 54% 46% 52% 48% / 47% 55% 45% 53%;
+      background: radial-gradient(circle at 35% 30%, #9b2238, #4a0613 78%);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 220, 210, 0.28),
+        0 8px 16px rgba(0, 0, 0, 0.45);
       display: grid;
       place-items: center;
+      color: #dfb9b1;
       font-size: 1.45rem;
-      box-shadow:
-        -18px -26px 0 -4px rgba(218, 190, 152, 0.8),
-        0 6px 14px rgba(0, 0, 0, 0.48);
     }
 
-    .postcard-top {
+    .letter-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
+      gap: 12px;
     }
 
-    .script-heading {
+    .letter-salutation {
       font-family: "Brush Script MT", "Segoe Script", cursive;
       font-style: italic;
-      font-size: clamp(2.1rem, 5vw, 2.75rem);
-      margin: 24px 0 0;
-      color: #3a261a;
-      text-shadow: 0 1px 0 rgba(255, 245, 228, 0.4);
+      font-size: clamp(2rem, 4.8vw, 2.55rem);
+      margin: 22px 0 0;
+      color: #352116;
     }
 
-    .stamp {
-      position: relative;
-      border: 2px solid #5f4b41;
-      background: #efe3cb;
-      padding: 6px 10px 6px 46px;
-      font-family: Georgia, serif;
-      font-size: 0.78rem;
-      line-height: 1.25;
-      text-align: right;
-      color: #3a261a;
-      transform: rotate(3deg);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-    }
-
-    .stamp::before {
-      content: "≈≈≈";
-      position: absolute;
-      left: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      letter-spacing: -2px;
-      color: rgba(65, 50, 42, 0.7);
-      font-size: 1rem;
-    }
-
-    .letter-copy {
-      font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: clamp(1.32rem, 2.8vw, 1.56rem);
-      line-height: 1.52;
-      color: #2c1c13;
-      margin: 18px 0 0;
-    }
-
-    .postcard-footer {
-      margin-top: 28px;
+    .vintage-stamp-group {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 14px;
+      align-items: center;
+      gap: 6px;
+      transform: rotate(3deg);
     }
 
-    .signature span {
+    .postmark-lines {
+      font-size: 0.9rem;
+      letter-spacing: -2px;
+      color: rgba(58, 44, 38, 0.72);
+      line-height: 0.72;
+    }
+
+    .ship-stamp {
+      width: 68px;
+      height: 78px;
+      background: #efe3cc;
+      border: 2px dashed #7a4249;
+      padding: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      font-size: 0.62rem;
+      color: #3d2820;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .ship-art {
+      font-size: 1.85rem;
+      line-height: 1;
+      color: #3d5a6c;
+    }
+
+    .letter-body {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(1.25rem, 2.5vw, 1.46rem);
+      line-height: 1.48;
+      color: #291a12;
+      margin: 14px 0 0;
+    }
+
+    .letter-sign {
+      margin-top: 26px;
+      text-align: right;
+      padding-right: 12px;
+    }
+
+    .letter-sign span {
       display: block;
       font-family: "Brush Script MT", "Segoe Script", cursive;
       font-size: 1.15rem;
-      color: #3d281d;
+      color: #3b271d;
     }
 
-    .signature strong {
-      display: inline-block;
+    .letter-sign strong {
       font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: clamp(1.7rem, 3.8vw, 2.15rem);
-      color: #21130d;
-      margin-left: 30px;
+      font-size: 2rem;
+      color: #1f120c;
+      margin-right: 18px;
     }
 
-    .back-btn {
-      background: #efe0c2;
-      color: #2d1b13;
-      border: 2px solid #7d1729;
-      padding: 7px 20px;
+    .back-pill {
+      position: fixed;
+      right: 26px;
+      bottom: 24px;
+      z-index: 10;
+      background: #ead9ba;
+      color: #2c1a12;
+      border: 2px solid #791527;
       border-radius: 999px;
+      padding: 8px 22px;
       font-family: Georgia, serif;
-      font-size: 0.85rem;
       font-weight: 700;
+      font-size: 0.88rem;
       letter-spacing: 0.08em;
       cursor: pointer;
-      transform: rotate(1.5deg);
-      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.42);
     }
 
-    .back-btn:hover {
-      background: #fff5e2;
+    .back-pill:hover {
+      background: #fff4e0;
     }
 
-    /* PAGE 4: Camera Photo View */
+    /* PAGE 4: Camera Gallery */
     #gallery-screen {
-      background: radial-gradient(circle at center, #5b0c1b, #240208);
+      background: radial-gradient(circle at center, #5b0c1b, #220208);
       overflow-y: auto;
     }
 
@@ -475,14 +500,18 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
-    @media (max-width: 600px) {
-      .read-hint { right: 6px; top: -22px; }
-      .dried-flowers { display: none; }
-      .postcard { transform: none; padding: 34px 24px 26px 32px; }
+    @media (max-width: 640px) {
+      .pampas-cluster { left: 4%; top: 4%; transform: scale(0.75); }
+      .curved-read-hint { display: none; }
+      .vinyl-link { left: 3%; }
+      .vinyl-disc { width: 116px; height: 116px; }
+      .camera-btn { right: 2%; transform: scale(0.84); }
+      .letter-card { padding: 30px 22px 26px 32px; }
     }
   </style>
 </head>
 <body>
+  <!-- PAGE 1 -->
   <section id="splash-screen" class="screen active">
     <div class="fairy-lights" aria-hidden="true"></div>
     <canvas id="fireworks-canvas"></canvas>
@@ -494,67 +523,119 @@
     </div>
   </section>
 
+  <!-- PAGE 2 -->
   <section id="hub-screen" class="screen">
     <div class="hub-stage">
-      <div class="dried-flowers" aria-hidden="true">🌾</div>
+      <svg class="pampas-cluster" viewBox="0 0 180 220" aria-hidden="true">
+        <g transform="rotate(-24 90 120)">
+          <path d="M90 215 Q82 135 66 55" stroke="#8b7458" stroke-width="3" fill="none" />
+          <ellipse cx="64" cy="64" rx="18" ry="42" fill="#e6cfad" opacity="0.92" />
+          <ellipse cx="78" cy="84" rx="16" ry="36" fill="#d3b48c" opacity="0.9" />
+          <path d="M95 215 Q106 145 124 72" stroke="#7c664d" stroke-width="2.6" fill="none" />
+          <ellipse cx="122" cy="80" rx="15" ry="34" fill="#ecd9bc" opacity="0.88" />
+          <circle cx="96" cy="112" r="11" fill="#b77f7c" />
+          <circle cx="96" cy="112" r="4" fill="#4f2d2f" />
+        </g>
+      </svg>
 
-      <button id="open-letter-btn" class="envelope-stage" type="button" aria-label="Click to read letter">
-        <div class="envelope-back"></div>
-        <div class="letter-sheet">
-          <div class="floral-overlay">✿</div>
-          <p class="mini-note">Happy New Year, Jo!</p>
+      <button id="open-letter-btn" class="envelope-btn" type="button" aria-label="Click to read letter">
+        <div class="env-flap-back"></div>
+        <div class="env-back"></div>
+        <div class="env-paper">
+          <div class="env-paper-lines">
+            Happy New Year, Jo!<br />
+            another year with you is another blessing i will always be thankful for.
+            thank you for staying, understanding, and making life a little lighter.
+          </div>
+          <svg class="env-botanical" viewBox="0 0 160 150" aria-hidden="true">
+            <path d="M80 142 Q78 96 96 34" stroke="#6f7c61" stroke-width="2.5" fill="none" />
+            <circle cx="96" cy="40" r="4" fill="#8b78b8" />
+            <circle cx="104" cy="52" r="4" fill="#9a88c7" />
+            <circle cx="90" cy="62" r="4" fill="#7d6aa8" />
+            <circle cx="72" cy="82" r="27" fill="#f6ebe4" stroke="#d8b7b4" stroke-width="2" />
+            <circle cx="72" cy="82" r="8" fill="#5e4b45" />
+          </svg>
         </div>
-        <div class="envelope-front"></div>
-        <span class="read-hint">click to read ↴</span>
+        <div class="env-front"></div>
+
+        <svg class="curved-read-hint" viewBox="0 0 150 90" aria-hidden="true">
+          <path d="M8 38 C46 38, 62 72, 86 64 C106 58, 102 32, 136 30" fill="none" stroke="#530816" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M126 23 L138 30 L127 38" fill="none" stroke="#530816" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="12" y="26" fill="#fffaf3" font-family="Brush Script MT, Segoe Script, cursive" font-size="22">click to read</text>
+        </svg>
       </button>
 
       <a
-        id="vinyl-yt-link"
-        class="vinyl-stage"
+        class="vinyl-link"
         href="https://www.youtube.com/watch?v=xGPeNN9S0Fg&list=RDxGPeNN9S0Fg&start_radio=1"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Open Little Things on YouTube"
       >
         <span class="vinyl-disc">
-          <span class="vinyl-label">♫</span>
+          <span class="vinyl-center">♫</span>
         </span>
-        <span class="vinyl-text">click to open</span>
+        <span class="vinyl-caption">click to open</span>
       </a>
 
-      <button id="open-gallery-btn" class="camera-stage" type="button" aria-label="Open memories">
-        <span class="camera-top"></span>
-        <span class="camera-body">
-          <span class="camera-lens"></span>
-        </span>
-        <span class="camera-hint">click to open ↳</span>
+      <button id="open-gallery-btn" class="camera-btn" type="button" aria-label="Open photo memories">
+        <svg width="166" height="114" viewBox="0 0 166 114" aria-hidden="true">
+          <rect x="44" y="8" width="52" height="22" rx="5" fill="#9c6a57" stroke="#3c261d" stroke-width="3" />
+          <rect x="18" y="26" width="132" height="80" rx="12" fill="#edd6be" stroke="#3c261d" stroke-width="3.5" />
+          <rect x="18" y="26" width="132" height="22" rx="8" fill="#a87662" stroke="#3c261d" stroke-width="3" />
+          <circle cx="96" cy="68" r="28" fill="#46322b" stroke="#3c261d" stroke-width="3.5" />
+          <circle cx="96" cy="68" r="19" fill="#8b6f63" />
+          <circle cx="96" cy="68" r="10" fill="#231916" />
+          <circle cx="89" cy="61" r="4" fill="#fff7ec" opacity="0.7" />
+          <rect x="30" y="57" width="22" height="8" rx="3" fill="#7c5b4f" />
+          <rect x="30" y="88" width="24" height="5" rx="2" fill="#5e453b" />
+        </svg>
       </button>
     </div>
   </section>
 
+  <!-- PAGE 3 -->
   <section id="letter-screen" class="screen">
-    <article class="postcard">
-      <div class="postcard-top">
-        <h1 class="script-heading">My Dearest Jo,</h1>
-        <div class="stamp">January 1<br />2027</div>
-      </div>
+    <svg class="doily-corner" viewBox="0 0 240 240" aria-hidden="true">
+      <circle cx="30" cy="30" r="185" fill="none" stroke="#f5ece0" stroke-width="18" stroke-dasharray="10 12" />
+      <circle cx="30" cy="30" r="165" fill="#f6efe6" opacity="0.92" />
+      <circle cx="30" cy="30" r="142" fill="#450612" />
+    </svg>
 
-      <p class="letter-copy">
-        happy new year, jo! another year with you is another blessing i will always be thankful for.
-        thank you for staying, understanding, and making life a little lighter. i pray that this year
-        brings more happiness, growth, and beautiful memories ahead.
-      </p>
+    <div class="letter-stack">
+      <div class="sheet-under"></div>
+      <article class="letter-card">
+        <div class="wax-seal" aria-hidden="true">✿</div>
 
-      <div class="postcard-footer">
-        <div class="signature">
+        <div class="letter-top">
+          <h1 class="letter-salutation">My Dearest Jo,</h1>
+          <div class="vintage-stamp-group">
+            <div class="postmark-lines">≈≈≈≈<br />≈≈≈≈<br />≈≈≈≈</div>
+            <div class="ship-stamp">
+              <span>JAN 1</span>
+              <span class="ship-art">⛵</span>
+              <span>2027</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="letter-body">
+          happy new year, jo! another year with you is another blessing i will always be thankful for.
+          thank you for staying, understanding, and making life a little lighter. i pray that this year
+          brings more happiness, growth, and beautiful memories ahead.
+        </p>
+
+        <div class="letter-sign">
           <span>with all my</span>
           <strong>[Your Name]</strong>
         </div>
-        <button class="back-btn" data-target="hub-screen" type="button">BACK ◂</button>
-      </div>
-    </article>
+      </article>
+    </div>
+
+    <button class="back-pill" data-target="hub-screen" type="button">BACK ◂</button>
   </section>
 
+  <!-- PAGE 4 -->
   <section id="gallery-screen" class="screen">
     <div class="gallery-wrap">
       <img
@@ -562,7 +643,7 @@
         alt="2026 Highlights"
         class="gallery-photo"
       />
-      <button class="back-btn" data-target="hub-screen" type="button">BACK ◂</button>
+      <button class="back-pill" data-target="hub-screen" type="button">BACK ◂</button>
     </div>
   </section>
 
@@ -573,7 +654,7 @@
     document.getElementById("open-hub-btn").addEventListener("click", () => showScreen("hub-screen"));
     document.getElementById("open-letter-btn").addEventListener("click", () => showScreen("letter-screen"));
     document.getElementById("open-gallery-btn").addEventListener("click", () => showScreen("gallery-screen"));
-    document.querySelectorAll(".back-btn[data-target]").forEach((btn) => {
+    document.querySelectorAll(".back-pill[data-target]").forEach((btn) => {
       btn.addEventListener("click", () => showScreen(btn.dataset.target));
     });
 

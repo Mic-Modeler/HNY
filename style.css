@@ -1,13 +1,274 @@
-/* PAGE 3: Vintage Postcard Letter */
-#letter-screen {
+:root {
+  --maroon: #4a0714;
+  --maroon-dark: #2c040c;
+  --cream: #efe4cf;
+  --ink: #2f2019;
+  --gingham-base: #c2b0a3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: var(--maroon);
+  color: var(--ink);
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.screen {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* PAGE 1: Burgundy Fireworks */
+#splash-screen {
+  background: radial-gradient(circle at center, #690f20, var(--maroon-dark));
+}
+
+.fairy-lights {
+  position: absolute;
+  top: 0;
+  left: -2%;
+  width: 104%;
+  height: 60px;
+  z-index: 2;
+  pointer-events: none;
+  border-bottom: 1.5px solid rgba(255, 240, 225, 0.45);
+  border-radius: 0 0 50% 50%;
+  background-image: radial-gradient(circle, #fff7e6 4px, rgba(255, 220, 175, 0.35) 7px, transparent 8px);
+  background-size: 46px 26px;
+  background-repeat: repeat-x;
+  background-position: 0 22px;
+}
+
+#fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: #fff6ec;
+}
+
+.script-title {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-style: italic;
+  font-size: clamp(2.5rem, 7vw, 4.4rem);
+  margin: 0 0 18px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.tap-btn {
+  background: transparent;
+  color: rgba(255, 244, 234, 0.9);
+  border: 1px solid rgba(255, 244, 234, 0.4);
+  padding: 10px 22px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 1rem;
+}
+
+/* PAGE 2: Gingham Hub */
+#hub-screen {
+  background-color: var(--gingham-base);
+  background-image:
+    linear-gradient(90deg, rgba(255, 250, 245, 0.35) 50%, transparent 50%),
+    linear-gradient(rgba(255, 250, 245, 0.35) 50%, transparent 50%);
+  background-size: 46px 46px;
+}
+
+.hub-stage {
+  position: relative;
+  width: min(680px, 96vw);
+  height: min(430px, 76vh);
+}
+
+.dried-flowers {
+  position: absolute;
+  left: 6%;
+  top: 22%;
+  font-size: clamp(3.2rem, 8vw, 5.5rem);
+  transform: rotate(-18deg);
+  filter: sepia(0.35) brightness(0.95);
+  pointer-events: none;
+}
+
+.envelope-stage {
+  position: relative;
+  display: block;
+  margin: 24px auto 0;
+  width: min(320px, 72vw);
+  height: 245px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.envelope-back {
+  position: absolute;
+  inset: 55px 0 0;
+  background: #4e0d18;
+  border-radius: 6px;
+}
+
+.letter-sheet {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 8px;
+  height: 175px;
+  background: #f5eee2;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  transition: transform 0.25s ease;
+}
+
+.envelope-stage:hover .letter-sheet {
+  transform: translateY(-10px);
+}
+
+.floral-overlay {
+  font-size: 3rem;
+  color: #7c5c75;
+}
+
+.mini-note {
+  margin: 0;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 1.4rem;
+  color: #3d2c26;
+}
+
+.envelope-front {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130px;
+  background: linear-gradient(160deg, #6d1423, #4a0b15);
+  clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
+  border-radius: 0 0 8px 8px;
+}
+
+.read-hint {
+  position: absolute;
+  right: -78px;
+  top: 32px;
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 1.35rem;
+  color: #fffaf5;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.vinyl-stage,
+.camera-stage {
+  position: absolute;
+  bottom: 16px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.vinyl-stage { left: 10%; }
+.camera-stage { right: 10%; bottom: 22px; }
+
+.vinyl-disc {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #2a2a2a 18%, #151515 19%, #2c2c2c 42%, #141414 68%, #262626 100%);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.vinyl-disc.spinning { animation: spin 4s linear infinite; }
+
+.vinyl-label {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #6d1423;
+  color: #fff7ec;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+}
+
+.vinyl-text,
+.camera-hint {
+  font-family: "Brush Script MT", "Segoe Script", cursive;
+  font-size: 1.15rem;
+  color: #fffaf5;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.camera-top {
+  width: 68px;
+  height: 14px;
+  background: #cbbba8;
+  border-radius: 6px 6px 0 0;
+  border: 2px solid #5a463c;
+  border-bottom: none;
+}
+
+.camera-body {
+  width: 148px;
+  height: 92px;
+  background: #efe3d2;
+  border: 3px solid #5a463c;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.25);
+}
+
+.camera-lens {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #3d2c26;
+  border: 7px solid #9d8576;
+}
+
+/* PAGE 3 & 4: Vintage Postcard Letter */
+#letter-screen,
+#gallery-screen {
   background:
     radial-gradient(circle at 18% 22%, rgba(128, 22, 42, 0.55), transparent 45%),
     linear-gradient(165deg, #4b0714 0%, #34040d 65%, #240208 100%);
   overflow-y: auto;
 }
 
-/* Lace doily sa top-left */
-#letter-screen::before {
+#letter-screen.active::before {
   content: "";
   position: fixed;
   top: -36px;
@@ -25,8 +286,7 @@
   z-index: 1;
 }
 
-/* Dried flower accent sa bottom-right */
-#letter-screen::after {
+#letter-screen.active::after {
   content: "🌾";
   position: fixed;
   right: 26px;
@@ -54,7 +314,6 @@
   border: 1px solid rgba(110, 82, 58, 0.25);
 }
 
-/* Dried pampas + burgundy wax seal sa top-left ng papel */
 .postcard::before {
   content: "✿";
   position: absolute;
@@ -102,7 +361,6 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
-/* Wavy postmark lines sa kaliwa ng stamp */
 .stamp::before {
   content: "≈≈≈";
   position: absolute;
@@ -158,6 +416,11 @@
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-.back-btn:hover {
-  background: #fff4df;
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .read-hint { right: 6px; top: -22px; }
+  .dried-flowers { display: none; }
 }

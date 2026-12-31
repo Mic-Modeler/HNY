@@ -550,6 +550,15 @@
       padding-bottom: 92px;
     }
 
+    .gallery-stage {
+      position: relative;
+      width: min(1320px, 96vw);
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
     .gallery-wrap {
       width: min(920px, 95vw);
       margin: 0 auto;
@@ -582,6 +591,33 @@
       border: 3px solid #dfd0b2;
       background: rgba(20, 4, 8, 0.4);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Floating PS Note in Gallery Right Space (No Border Box) */
+    .gallery-ps-note {
+      position: fixed;
+      top: 102px;
+      right: 2.2%;
+      width: min(240px, 20vw);
+      background: transparent;
+      color: #f4e6d2;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(1.12rem, 1.55vw, 1.42rem);
+      line-height: 1.38;
+      text-align: left;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    @media (max-width: 1120px) {
+      .gallery-ps-note {
+        position: static;
+        width: 100%;
+        max-width: 820px;
+        margin-top: 6px;
+        text-align: center;
+      }
     }
 
     @media (max-width: 640px) {
@@ -767,13 +803,18 @@
 
   <!-- PAGE 4: Camera Gallery -->
   <section id="gallery-screen" class="screen">
-    <div class="gallery-wrap">
-      <img
-        src="Gemini_Generated_Image_bc1fdb483d7279a9.jpeg"
-        alt="2026 Highlights"
-        class="gallery-photo"
-      />
-      <button class="back-pill" data-target="hub-screen" type="button">BACK ◂</button>
+    <div class="gallery-stage">
+      <div class="gallery-wrap">
+        <img
+          src="Gemini_Generated_Image_bc1fdb483d7279a9.jpeg"
+          alt="2026 Highlights"
+          class="gallery-photo"
+        />
+        <aside class="gallery-ps-note" aria-label="PS note">
+          Netflix and sine buddy hahahhha PS: favorite picture ko yang nasa sine tayo ang ganda nong Doomsday kasi...
+        </aside>
+        <button class="back-pill" data-target="hub-screen" type="button">BACK ◂</button>
+      </div>
     </div>
   </section>
 

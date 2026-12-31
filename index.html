@@ -593,31 +593,19 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
-    /* Floating PS Note in Gallery Right Space (No Border Box) */
+    /* PS Note directly below the Gallery Photo */
     .gallery-ps-note {
-      position: fixed;
-      top: 102px;
-      right: 2.2%;
-      width: min(240px, 20vw);
+      width: 100%;
+      max-width: 760px;
+      margin: 6px auto 0;
+      padding: 4px 12px 0;
       background: transparent;
       color: #f4e6d2;
       font-family: "Brush Script MT", "Segoe Script", cursive;
-      font-size: clamp(1.12rem, 1.55vw, 1.42rem);
-      line-height: 1.38;
-      text-align: left;
+      font-size: clamp(1.25rem, 2.4vw, 1.55rem);
+      line-height: 1.42;
+      text-align: center;
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
-      pointer-events: none;
-      z-index: 5;
-    }
-
-    @media (max-width: 1120px) {
-      .gallery-ps-note {
-        position: static;
-        width: 100%;
-        max-width: 820px;
-        margin-top: 6px;
-        text-align: center;
-      }
     }
 
     @media (max-width: 640px) {

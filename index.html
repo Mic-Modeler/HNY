@@ -322,6 +322,39 @@
       transform: translateY(-4px);
     }
 
+    /* Package Delivery Box (Top-Right of Hub) */
+    .delivery-btn {
+      position: fixed;
+      top: 74px;
+      right: 6%;
+      z-index: 5;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.3));
+      transition: transform 0.22s ease;
+    }
+
+    .delivery-btn:hover {
+      transform: translateY(-5px) rotate(-2deg);
+    }
+
+    .delivery-label {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 1.2rem;
+      color: #fffaf3;
+      background: rgba(74, 7, 20, 0.85);
+      padding: 2px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 240, 225, 0.4);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+    }
+
     /* PAGE 3: Vintage Layered Letter */
     #letter-screen {
       background:
@@ -478,9 +511,19 @@
     }
 
     .letter-sign strong {
+      display: block;
       font-family: "Brush Script MT", "Segoe Script", cursive;
       font-size: 2.1rem;
       color: #1f120c;
+      margin-right: 18px;
+    }
+
+    .letter-sign em {
+      display: block;
+      font-style: italic;
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: 1.5rem;
+      color: #59091a;
       margin-right: 18px;
     }
 
@@ -507,26 +550,46 @@
     }
 
     /* PAGE 4: Camera Gallery */
-    #gallery-screen {
+    #gallery-screen,
+    #delivery-screen {
       background: radial-gradient(circle at center, #5b0c1b, #220208);
       overflow-y: auto;
+      align-items: flex-start;
+      padding-top: 64px;
+      padding-bottom: 92px;
     }
 
     .gallery-wrap {
       width: min(920px, 95vw);
-      max-height: 90vh;
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
+    }
+
+    .delivery-title {
+      font-family: "Brush Script MT", "Segoe Script", cursive;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: #fff6ec;
+      margin: 0;
+      text-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .delivery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+      width: 100%;
     }
 
     .gallery-photo {
       width: 100%;
-      max-height: 80vh;
+      max-height: 76vh;
       object-fit: contain;
       border-radius: 10px;
       border: 3px solid #dfd0b2;
+      background: rgba(20, 4, 8, 0.4);
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
@@ -536,6 +599,7 @@
       .vinyl-link { left: 3%; }
       .vinyl-disc { width: 116px; height: 116px; }
       .camera-btn { right: 2%; transform: scale(0.84); }
+      .delivery-btn { top: 54px; right: 14px; transform: scale(0.8); }
       .letter-card { padding: 30px 22px 26px 32px; }
     }
   </style>
@@ -556,6 +620,29 @@
 
   <!-- PAGE 2 -->
   <section id="hub-screen" class="screen">
+    <!-- Package Delivery Box (Top-Right) -->
+    <button id="open-delivery-btn" class="delivery-btn" type="button" aria-label="Open package delivery">
+      <svg width="118" height="106" viewBox="0 0 120 108" aria-hidden="true">
+        <!-- Back flaps -->
+        <polygon points="24,38 60,20 96,38 60,54" fill="#a8794d" stroke="#4a2e18" stroke-width="2.5" />
+        <!-- Left & right side walls -->
+        <polygon points="24,38 60,54 60,96 24,78" fill="#c99766" stroke="#4a2e18" stroke-width="2.5" />
+        <polygon points="96,38 60,54 60,96 96,78" fill="#b38254" stroke="#4a2e18" stroke-width="2.5" />
+        <!-- Tape stripe -->
+        <polygon points="44,29 76,44 76,68 44,53" fill="#efe2cc" opacity="0.88" />
+        <rect x="56" y="54" width="8" height="22" rx="1" fill="#efe2cc" opacity="0.88" />
+        <!-- Ribbon bow -->
+        <circle cx="60" cy="36" r="6" fill="#7a0e22" />
+        <path d="M60 36 C46 22, 34 32, 48 39 Z" fill="#8f142a" />
+        <path d="M60 36 C74 22, 86 32, 72 39 Z" fill="#8f142a" />
+        <!-- Shipping tag -->
+        <rect x="68" y="64" width="22" height="14" rx="2" fill="#fff7ea" stroke="#7a4e2d" stroke-width="1.2" transform="rotate(-10 79 71)" />
+        <line x1="71" y1="69" x2="86" y2="67" stroke="#7a0e22" stroke-width="1.5" />
+        <line x1="72" y1="73" x2="84" y2="71" stroke="#4a2e18" stroke-width="1" />
+      </svg>
+      <span class="delivery-label">package delivery</span>
+    </button>
+
     <div class="hub-stage">
       <svg class="pampas-cluster" viewBox="0 0 180 220" aria-hidden="true">
         <g transform="rotate(-24 90 120)">
@@ -658,12 +745,19 @@
             the bottom of my heart HAHAHAHA.
           </p>
           <p>
-            Ikaw ang favorite part ng taon ko, di ko rin alam paano nangyari pero sure ako hahaha.
+            Ikaw ang favorite part ko ng taon, di ko rin alam paano nangyari pero sure ako hahaha. and
+            to listen to all your stories again, alam mo namang excited ako palagi na nakikinig
+            sayoooo. Ipagluluto pa kita nang maramiiii, kahit anooo!!
+          </p>
+          <p>
             Best in reels ka sa akin! Lalo na kapag yung pang motivate.
           </p>
           <p>
-            You deserve all the best this year! Kasi? You're the most kind-hearted soul at saka
-            supeerrr sipaaggg.
+            You deserve all the best this year! Kasi? Most bungisngis person na nawawala ang mata
+            kapag tumatawa hahaha ka-cute at saka supeerrr sipaaggg.
+          </p>
+          <p>
+            Will choose u again this year, to more times na maa-ambunan tayo? hahahahaha
           </p>
           <p>
             Yun langgg baka maiyak pa ako January 1, 2027 pa lang. hahahaha
@@ -676,8 +770,9 @@
         </div>
 
         <div class="letter-sign">
-          <span>All Love with All My Heart,</span>
+          <span>All Love with all My Heart,</span>
           <strong>Mic!</strong>
+          <em>lab yu</em>
         </div>
       </article>
     </div>
@@ -685,7 +780,7 @@
     <button class="back-pill" data-target="hub-screen" type="button">BACK ◂</button>
   </section>
 
-  <!-- PAGE 4 -->
+  <!-- PAGE 4: Camera Gallery -->
   <section id="gallery-screen" class="screen">
     <div class="gallery-wrap">
       <img
@@ -697,6 +792,26 @@
     </div>
   </section>
 
+  <!-- PAGE 5: Package Delivery Photos -->
+  <section id="delivery-screen" class="screen">
+    <div class="gallery-wrap">
+      <h2 class="delivery-title">Package Delivery for Jo!</h2>
+      <div class="delivery-grid">
+        <img
+          src="019d508f-03eb-466d-87cf-7e0d89555754.jpg"
+          alt="Package delivery photo 1"
+          class="gallery-photo"
+        />
+        <img
+          src="b10892c1-c48a-4254-afd0-8f3587b7a75d.jpg"
+          alt="Package delivery photo 2"
+          class="gallery-photo"
+        />
+      </div>
+      <button class="back-pill" data-target="hub-screen" type="button">BACK ◂</button>
+    </div>
+  </section>
+
   <script>
     const screens = document.querySelectorAll(".screen");
     const showScreen = (id) => screens.forEach((s) => s.classList.toggle("active", s.id === id));
@@ -704,6 +819,7 @@
     document.getElementById("open-hub-btn").addEventListener("click", () => showScreen("hub-screen"));
     document.getElementById("open-letter-btn").addEventListener("click", () => showScreen("letter-screen"));
     document.getElementById("open-gallery-btn").addEventListener("click", () => showScreen("gallery-screen"));
+    document.getElementById("open-delivery-btn").addEventListener("click", () => showScreen("delivery-screen"));
     document.querySelectorAll(".back-pill[data-target]").forEach((btn) => {
       btn.addEventListener("click", () => showScreen(btn.dataset.target));
     });
